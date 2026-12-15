@@ -54,7 +54,7 @@ Right-click opens a secondary panel with a single **Dismiss** action. Delete dis
 
 ## Automatic expansion
 
-The same reference detector supplies candidates. A separate case-sensitive check reads the original text after each reference. Bare abbreviations need a following whitespace or punctuation character. Balanced parentheses provide their own completion boundary. The range covers the abbreviation and its matching parentheses, and Salli skips replacement when a full expression already follows.
+The same reference detector supplies replacement candidates. A check reads the original text after each reference and preserves case distinctions for the Latin tokens. Bare abbreviations need following whitespace or punctuation. Balanced parentheses provide a completion boundary. The replacement range covers the abbreviation and its parentheses, and the asterisk uses the end of that range. Latin tokens can be replaced automatically when the user enables the setting. Standalone ص requires a click. Both paths use the preferred expression.
 
 The content script tracks a short-lived snapshot from trusted editing events and checks the changed range after the debounce. Opening an editor, changing settings, and undoing or redoing an edit leave existing abbreviations alone. IME composition gates expansion until it ends. Automatic replacements use the native editing path, with explicit ranges applied from right to left. The adapter preserves the active selection when it can map it safely and declines rich-text replacements that cross formatting nodes. A failed replacement leaves a marker for the occurrence.
 

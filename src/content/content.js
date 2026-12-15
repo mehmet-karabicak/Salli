@@ -23,7 +23,7 @@
     match => {
       if (!editor || !enabledHere() || composing) return;
       if (match.expansion) {
-        if (!S.replaceAbbreviation(editor, previous, match, settings, true)) return S.full;
+        if (!S.replaceAbbreviation(editor, previous, match, settings, true)) return settings.preferred;
         render(true);
         return;
       }
@@ -84,6 +84,7 @@
       }
       const delta = current.text.length - oldText.length;
       failed = failed.map(item => ({ ...item, start: item.start + delta, end: item.end + delta,
+        markerEnd: item.markerEnd + delta,
         expansion: { ...item.expansion, offset: item.expansion.offset + delta, end: item.expansion.end + delta } }));
     }
     return current;

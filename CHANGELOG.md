@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Make Latin abbreviation expansion opt-in and use the preferred expression for replacements.
+- Show a click-to-replace reminder after completed ص and after Latin abbreviations when automatic expansion is off.
+- Recognize the long expression when another letter touches it, and prompt users to refresh open tabs after updating.
+
 ## 0.2.0
 
 - Expand uppercase SAW and SAWS only after a recognized reference and a completion delimiter or closing parenthesis.

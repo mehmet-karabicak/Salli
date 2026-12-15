@@ -66,6 +66,8 @@
     const alternation = items => [...new Set(items.map(value => literal(value)))].filter(Boolean)
       .sort((a, b) => b.length - a.length).join('|');
     const decorations = "^[\\s,‘’“”\"'\\[\\](){}\\u00ab\\u00bb:–—-]*";
+    // Both built-in expressions count as complete even if the next word touches them.
+    const builtInHonor = 'ﷺ|' + literal(S.full);
     compiled = {
       packs: packs.map(([id, phrases, titleNames]) => {
         const names = titleNames ? alternation(titleNames) : '';
@@ -79,8 +81,8 @@
         const suffix = id === 'tr' ? '(?:' + turkishSuffix + ")?(?!'" + word + ')' : '';
         return [id, alternatives.length ? new RegExp(before + '(?:' + alternatives.join('|') + ')' + suffix + after, 'gu') : null];
       }),
-      honor: new RegExp(decorations + '(?:ﷺ|(?:' + alternation(expressions) + ')' + after + ')', 'u'),
-      fullHonor: new RegExp(decorations + '(?:ﷺ|(?:' +
+      honor: new RegExp(decorations + '(?:' + builtInHonor + '|(?:' + alternation(expressions) + ')' + after + ')', 'u'),
+      fullHonor: new RegExp(decorations + '(?:' + builtInHonor + '|(?:' +
         alternation(S.honorifics.full.filter(value => value !== S.symbol)) + ')' + after + ')', 'u'),
       short: new RegExp(decorations + '(' + alternation(S.honorifics.short) + ')' + after, 'u'),
       contextualSaw: new RegExp(decorations +
@@ -143,7 +145,13 @@
     return unique;
   }
   function detect(original, settings = S.defaults) {
-    return references(original, settings).filter(entry => !entry.satisfied);
+    return references(original, settings).flatMap(entry => {
+      const expansion = abbreviationEdit(original, settings, entry);
+      if (expansion && (expansion.manualOnly || !settings.autoExpand || !entry.satisfied)) {
+        return [{ ...entry, markerEnd: expansion.end, expansion }];
+      }
+      return entry.satisfied ? [] : [entry];
+    });
   }
   const abbreviation = '(?:[Pp][Bb][Uu][Hh]|SA[VW]S?|ص)';
   const abbreviationProbe = new RegExp(abbreviation, 'u');
@@ -153,7 +161,7 @@
   const nextIsWord = new RegExp('^' + word, 'u');
 
   function abbreviationEdit(original, settings, reference) {
-    if (!settings.autoExpand || original.slice(reference.start, reference.end) !== reference.text) return null;
+    if (original.slice(reference.start, reference.end) !== reference.text) return null;
     const following = original.slice(reference.end, reference.end + 260);
     const match = completedAbbreviation.exec(following);
     if (!match || !match[1] && !match[2].startsWith('(')) return null;
@@ -163,7 +171,7 @@
     if (compile(settings).fullHonor.test(normalize(tail.split(/\r?\n[^\S\r\n]*\r?\n/, 1)[0], 'en', false).text)) return null;
     const leading = match[1] ? '' : ' ';
     const trailing = nextIsWord.test(tail) ? ' ' : '';
-    return { offset, end, value: leading + S.full + trailing };
+    return { offset, end, value: leading + settings.preferred + trailing, manualOnly: match[2].includes('ص') };
   }
 
   /** Return only completed abbreviations whose text or completion boundary was edited. */
@@ -174,10 +182,10 @@
     return references(original, settings).flatMap(reference => {
       if (reference.end >= changed.end || reference.end < changed.start - 260) return [];
       const expansion = abbreviationEdit(original, settings, reference);
-      if (!expansion) return [];
+      if (!expansion || expansion.manualOnly) return [];
       const completionEnd = expansion.end + (original[expansion.end - 1] === ')' ? 0 : 1);
       return changed.start < completionEnd && changed.end > expansion.offset
-        ? [{ ...reference, expansion }] : [];
+        ? [{ ...reference, markerEnd: expansion.end, expansion }] : [];
     });
   }
   Object.assign(S, { normalize, detect, findExpansions, abbreviationEdit, MAX_TEXT });

@@ -151,7 +151,7 @@ button:focus-visible { outline: 2px solid #26946b; outline-offset: 2px; }
       const viewport = bounds.right > 0 && bounds.bottom > 0 && bounds.left < innerWidth && bounds.top < innerHeight;
       S.coordinates(editor, state, this.surface, point => {
         for (const { button, match } of this.markers) {
-          const rect = this.settings.marker === 'inline' ? point(match.end) : null;
+          const rect = this.settings.marker === 'inline' ? point(match.markerEnd ?? match.end) : null;
           const inline = rect?.height > 0;
           const rawX = inline ? rect.left + (rtl ? -12 : 3)
             : Math.min(bounds.right, innerWidth - 4) - (++fallback * 20);

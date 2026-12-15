@@ -30,7 +30,7 @@ test('detects edits made by a canceled beforeinput without an input event', asyn
     observe() {}
     disconnect() {}
   }
-  const settings = Salli.clean();
+  const settings = Salli.clean({ autoExpand: true });
   runInNewContext(content, {
     Salli: {
       ...Salli, Reminder, read: async () => settings,
@@ -77,16 +77,16 @@ test('detects edits made by a canceled beforeinput without an input event', asyn
 
   listeners.get('compositionstart')({ target: editor, isTrusted: true });
   listeners.get('beforeinput')({ target: editor, isTrusted: true, isComposing: true, inputType: 'insertCompositionText' });
-  editor.value = 'ونبينا ص ';
+  editor.value = 'Our Prophet PBUH ';
   runScans();
-  assert.equal(editor.value, 'ونبينا ص ');
+  assert.equal(editor.value, 'Our Prophet PBUH ');
   listeners.get('compositionend')({ target: editor, isTrusted: true });
   runScans();
-  assert.equal(editor.value, 'ونبينا صلى الله عليه وسلم ');
+  assert.equal(editor.value, 'Our Prophet ﷺ ');
 
   listeners.get('beforeinput')({ target: editor, isTrusted: true, inputType: 'historyUndo' });
-  editor.value = 'ونبينا ص ';
+  editor.value = 'Our Prophet PBUH ';
   listeners.get('input')({ target: editor, isTrusted: true, inputType: 'historyUndo' });
   runScans();
-  assert.equal(editor.value, 'ونبينا ص ');
+  assert.equal(editor.value, 'Our Prophet PBUH ');
 });

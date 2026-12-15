@@ -5,7 +5,7 @@
   const defaults = {
     enabled: true, preferred: expressions[0], en: true, ar: true, tr: true, fa: true,
     theme: 'system', singleLine: true, search: false, extended: false,
-    standalone: false, abbreviations: true, autoExpand: true, strict: false, phrases: [], exceptions: [],
+    standalone: false, abbreviations: true, autoExpand: false, strict: false, phrases: [], exceptions: [],
     color: '#dc2626', size: 16, marker: 'inline', animation: false, excluded: []
   };
   function clean(raw = {}) {

@@ -2,7 +2,7 @@
 
 ## Privacy policy
 
-Version 0.2.0 · Effective date December 14, 2026.
+Version 0.2.1 · Effective date December 14, 2026.
 
 ### Writing stays in your browser
 
@@ -14,7 +14,7 @@ Salli stores your settings locally through Chrome Storage. This includes languag
 
 ### Edits and clipboard
 
-Activating a marker inserts your chosen expression. With automatic expansion enabled, Salli replaces completed abbreviations next to recognized references with the full Arabic expression. You can turn expansion off separately. If an edit cannot be performed, choosing Copy writes the offered expression to your clipboard. Salli does not read the clipboard or send your writing.
+Activating a marker inserts your chosen expression or replaces a completed abbreviation. Automatic expansion is off by default. If you enable it, Salli replaces eligible Latin abbreviations next to recognized references with your preferred expression. Replacing standalone ص requires clicking its marker. If an edit cannot be performed, choosing Copy writes the offered expression to your clipboard. Salli does not read the clipboard or send your writing.
 
 ### Sharing and Chrome Web Store Limited Use
 

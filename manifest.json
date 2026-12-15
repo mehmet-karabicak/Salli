@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Salli — Salawat Writing Assistant",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A gentle reminder to send ṣalāh and salām upon the Prophet Muhammad ﷺ while writing online.",
   "minimum_chrome_version": "102",
   "permissions": [

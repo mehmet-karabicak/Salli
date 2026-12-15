@@ -94,7 +94,7 @@ async function main() {
         assert.equal(await options.evaluate("chrome.runtime.getManifest().version"), '0.1.3');
         await options.evaluate("chrome.storage.local.set({preferred:'صلى الله عليه وسلم',theme:'dark',autoExpand:false,excluded:['example.test']})");
       } else {
-        assert.equal(await options.evaluate("chrome.runtime.getManifest().version"), '0.2.0');
+        assert.equal(await options.evaluate("chrome.runtime.getManifest().version"), '0.2.1');
         assert.deepEqual(await options.evaluate("chrome.storage.local.get(['preferred','theme','autoExpand','excluded'])"),
           {preferred:'صلى الله عليه وسلم',theme:'dark',autoExpand:false,excluded:['example.test']});
         await send('Page.handleJavaScriptDialog', { accept: true }, options.sessionId).catch(() => {});
@@ -110,19 +110,19 @@ async function main() {
         await delay(300);
         socket.removeEventListener('message', dialogRespond);
         const reset = await options.evaluate("chrome.storage.local.get(['preferred','theme','autoExpand','excluded'])");
-        assert.deepEqual(reset, {preferred:'ﷺ',theme:'system',autoExpand:true,excluded:[]});
+        assert.deepEqual(reset, {preferred:'ﷺ',theme:'system',autoExpand:false,excluded:[]});
       }
       console.log('Persistence mode passed:', process.env.SALLI_PERSIST);
       await send('Browser.close').catch(() => {});
       return;
     }
     const popup = await open(prefix + '/src/popup/popup.html');
-    assert.equal(await popup.evaluate("document.querySelector('#version').textContent"), 'v0.2.0');
+    assert.equal(await popup.evaluate("document.querySelector('#version').textContent"), 'v0.2.1');
     assert.equal(await popup.evaluate("document.querySelector('#enabled').checked"), true);
     const choices = selector => 'Array.from(document.querySelector(' + JSON.stringify(selector) + ').options, option => option.value)';
     assert.deepEqual(await popup.evaluate(choices('#preferred')), ['ﷺ', 'صلى الله عليه وسلم']);
     assert.deepEqual(await options.evaluate(choices('[data-key="preferred"]')), ['ﷺ', 'صلى الله عليه وسلم']);
-    assert.equal(await options.evaluate("document.querySelector('[data-key=autoExpand]').checked"), true);
+    assert.equal(await options.evaluate("document.querySelector('[data-key=autoExpand]').checked"), false);
     console.log('Toolbar popup page and options page rendered');
     const fixture = await open('http://127.0.0.1:8765/');
     await fixture.evaluate("document.querySelector('#standard').focus()");
@@ -351,6 +351,17 @@ async function main() {
       await delay(420);
     }
     await focus('#auto-expansion');
+    await nativeText('Our Prophet PBUH ');
+    assert.equal(await expansionValue(), 'Our Prophet PBUH ');
+    await click(marked(await tree())[0]);
+    assert.equal(await expansionValue(), 'Our Prophet ﷺ ');
+    await testOptions.evaluate("chrome.storage.local.set({autoExpand:true})");
+    await delay(200);
+    await page.evaluate("document.querySelector('#auto-expansion').value = ''");
+    await nativeText('Our Prophet PBUH ');
+    assert.equal(await expansionValue(), 'Our Prophet ﷺ ');
+    await setPreference(testOptions, '[data-key="preferred"]', 'صلى الله عليه وسلم');
+    await page.evaluate("document.querySelector('#auto-expansion').value = ''");
     await nativeText('Hz. Muhammed SAV');
     assert.equal(await expansionValue(), 'Hz. Muhammed SAV');
     await nativeText('S');
@@ -368,10 +379,20 @@ async function main() {
     await page.evaluate("(() => { const field = document.querySelector('#auto-expansion'); field.setSelectionRange(field.value.length, field.value.length); })()");
     await nativeText('النبي ص');
     assert.equal(await expansionValue(), expanded + 'النبي ص');
+    assert.equal(await exists(), false);
     await nativeText('ادق');
     assert.equal(await expansionValue(), expanded + 'النبي صادق');
     await nativeText('. نَبِيُّنَا (ص)؛ Our Prophet (pbuh)!');
-    assert.equal(await expansionValue(), expanded + 'النبي صادق. نَبِيُّنَا صلى الله عليه وسلم؛ Our Prophet صلى الله عليه وسلم!');
+    assert.equal(await expansionValue(), expanded + 'النبي صادق. نَبِيُّنَا (ص)؛ Our Prophet صلى الله عليه وسلم!');
+    await page.evaluate("document.querySelector('#auto-expansion').value = ''");
+    await nativeText('قال الرسول ص ');
+    assert.equal(await expansionValue(), 'قال الرسول ص ');
+    assert.equal(marked(await tree()).length, 1);
+    await click(marked(await tree())[0]);
+    assert.equal(await expansionValue(), 'قال الرسول صلى الله عليه وسلم ');
+    await page.evaluate("document.querySelector('#auto-expansion').value = ''");
+    await nativeText('Prophet Muhammad صلى الله عليه وسلمs');
+    assert.equal(await exists(), false);
     await page.evaluate("(() => { const field = document.querySelector('#auto-expansion'); field.value = 'the Prophet Moses end'; field.setSelectionRange(17, 18); })()");
     await nativeText('(PBUH) ');
     assert.equal(await expansionValue(), 'the Prophet Moses صلى الله عليه وسلم end');
@@ -406,6 +427,7 @@ async function main() {
     assert.equal(await page.evaluate("document.querySelector('#rich-expansion strong').textContent"), 'Our Prophet');
     assert.equal(await page.evaluate("document.querySelector('#rich-expansion em').textContent"), '\u00a0صلى الله عليه وسلم.');
     assert.equal(await page.evaluate("getSelection().focusOffset"), ' صلى الله عليه وسلم.'.length);
+    await setPreference(testOptions, '[data-key="preferred"]', 'ﷺ');
     await focus('#rich');
     assert.equal(marked(await tree()).length, 1);
     await testOptions.evaluate("chrome.storage.local.set({theme:'dark'})");

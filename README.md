@@ -1,6 +1,6 @@
 # Salli — Salawat Writing Assistant
 
-**Version 0.2.0 · Pending Chrome Web Store review**
+**Version 0.2.1**
 
 Salli is a free Chrome extension that reminds you to send ṣalāh and salām when you mention the Prophet Muhammad ﷺ while writing online. It recognizes references in English, Arabic, Turkish, and Persian.
 
@@ -22,9 +22,9 @@ For English possessives, Salli keeps the original apostrophe and places the expr
 
 ## Automatic abbreviation expansion
 
-By default, **Automatically expand abbreviations** lets Salli replace completed PBUH (any case), uppercase SAV, SAVS, SAW, or SAWS, and standalone ص after a recognized reference. Parenthesized forms work too. Type a space or punctuation after a bare abbreviation, or close its parentheses. Salli replaces the abbreviation with صلى الله عليه وسلم, independently of your preferred expression for clicks.
+**Automatically expand abbreviations** is off by default. Turn it on in Settings to replace completed PBUH (any case) or uppercase SAV, SAVS, SAW, or SAWS with your preferred expression. A space, punctuation, or closing parenthesis completes the abbreviation. With the setting off, click the asterisk after the abbreviation to replace it. For standalone ص, Salli waits for completion and always offers a click-to-replace reminder. Lowercase “saw” remains part of your writing.
 
-Turn off **Automatically expand abbreviations** in Settings to keep your abbreviations and continue using ordinary click-to-insert reminders. Salli checks the edit locally. If a field cannot safely replace the abbreviation, Salli offers a reminder instead. Native undo works where the editor supports it.
+Refresh open webpages after installing or updating Salli.
 
 ## Development and testing
 

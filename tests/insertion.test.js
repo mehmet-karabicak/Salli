@@ -29,12 +29,13 @@ test('refuses duplicate insertions even with pre-existing valid offsets', () => 
   const match = S.detect(text)[0];
   assert.equal(S.planInsertion(text + ' ﷺ', text + ' ﷺ', match, 'ﷺ', S.defaults), null);
 });
-test('strict mode can add a full expression beside an abbreviation without duplicating the abbreviation', () => {
+test('strict mode uses replacement for a complete abbreviation', () => {
   const text = 'Prophet Muhammad (PBUH)';
   const settings = S.clean({ strict: true });
   const match = S.detect(text, settings)[0];
   assert.equal(S.planInsertion(text, text, match, 'PBUH', settings), null);
-  assert.equal(S.planInsertion(text, text, match, 'ﷺ', settings).value, ' ﷺ');
+  assert.equal(S.planInsertion(text, text, match, 'ﷺ', settings), null);
+  assert.deepEqual(match.expansion, { offset: 17, end: text.length, value: 'ﷺ', manualOnly: false });
 });
 test('accepts either Arabic expression and rejects the former English insertion option', () => {
   const text = 'Prophet Muhammad';

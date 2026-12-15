@@ -5,7 +5,7 @@
     if (current !== previous || !S.expressions.includes(expression)) return null;
     const fresh = S.detect(current, settings).find(item => item.start === match.start &&
       item.end === match.end && item.text === match.text);
-    if (!fresh) return null;
+    if (!fresh || fresh.expansion) return null;
     const following = current.slice(match.end);
     const spaceAfter = following && !/^[\s.,!?;:،؛؟…)\]}»”’'–—-]/u.test(following) ? ' ' : '';
     return { offset: match.end, value: ' ' + expression + spaceAfter };
