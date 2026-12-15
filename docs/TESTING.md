@@ -6,7 +6,7 @@ From the directory containing the manifest, run `node --test tests/*.test.js` wi
 
 Run the isolated Chromium smoke suite with `node tests/chrome-smoke.cjs` using Node.js 24 and a recent Chrome that exposes the DevTools unpacked-extension loading command. Set `SALLI_CHROME` to the Chrome binary when it differs from the default and `SALLI_UNPACKED_RELEASE` to an extracted ZIP directory for package checks. The smoke suite uses a loopback fixture and disposable copy with a test-only host grant for editor checks. Its initial grant-state checks load the genuine package. Set `SALLI_CAPTURE=1` to generate screenshots. Disposable profiles go under `salli-chrome-qa` in the operating system’s temporary directory.
 
-`node tests/benchmark.cjs` measures detector CPU time on deliberately dense synthetic text. It does not measure real Chrome main-thread layout or editor latency. See [Compatibility](COMPATIBILITY.md) for the evidence and [TODO](../TODO.md) for manual gaps.
+`node tests/benchmark.cjs` measures detector CPU time on deliberately dense synthetic text. See [Compatibility](COMPATIBILITY.md) for tested editors and remaining manual checks.
 
 ## Local Chrome fixture
 
