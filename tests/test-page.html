@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salli browser test page</title>
+  <style>
+    body { max-width: 760px; margin: 24px auto; padding: 0 16px; font: 16px/1.5 system-ui; }
+    label { display: block; margin: 14px 0; }
+    textarea, input, [contenteditable] { display: block; font: inherit; padding: 7px; margin-top: 3px; }
+    textarea { width: min(90%, 480px); } #narrow { width: 130px; }
+    #scroll { width: 270px; height: 75px; }
+    [contenteditable] { border: 1px solid #777; min-height: 40px; }
+    .dark { color-scheme: dark; background: #121614; color: #edf5f0; padding: 16px; margin-top: 16px; }
+  </style>
+  <script defer src="test-page.js"></script>
+</head>
+<body>
+  <h1>Salli browser test page</h1>
+  <p>Grant access in the Salli toolbar popup and focus an editor. Click a red asterisk once to insert your saved preference, or right-click and choose <strong>Dismiss</strong>. Press Alt+Shift+S to focus a marker, then Enter or Space to insert, or Delete to dismiss. Use your browser’s shortcuts to undo and redo.</p>
+  <p>Scroll the scrollable field, resize the narrow field and resize the window. Change the theme, placement or languages in Settings. Exclude this hostname and confirm that markers disappear. Add a dynamic editor and retest. Focus the excluded fields at the bottom to confirm they remain unaffected.</p>
+  <section>
+    <h2>Light editors</h2>
+    <label>Standard textarea <textarea id="standard">Prophet Muhammad ﷺ taught us many things. Prophet Muhammad also encouraged patience.</textarea></label>
+    <label>English possessive <textarea id="possessive">The Prophet’s teachings</textarea></label>
+    <label>Automatic expansion <textarea id="auto-expansion" rows="3"></textarea></label>
+    <label>Limited-length expansion fallback <input id="limited-expansion" maxlength="20"></label>
+    <label>Default titles <textarea id="titles" rows="3" dir="auto">the Prophet; the Prophet Moses; our Messenger ﷺ
+وَالنَّبِيُّ؛ النَّبيُّ مُوسَى؛ لِلرَّسُولِ ﷺ</textarea></label>
+    <label>Script-managed Arabic textarea <textarea id="scripted-arabic" rows="2" dir="rtl" lang="ar"></textarea></label>
+    <label>Narrow wrapping textarea <textarea id="narrow" rows="4">The Messenger of Allah taught us patience.</textarea></label>
+    <label>Scrollable textarea <textarea id="scroll">Prophet Muhammad.
+
+قال رسول الله إنما الأعمال بالنيات
+
+Hz. Muhammed Mustafa.
+
+پیامبر گرامی اسلام</textarea></label>
+    <label>Single-line input <input id="single" value="The Prophet of Islam"></label>
+    <p id="rich-label">Standard contenteditable with formatted text</p>
+    <div id="rich" contenteditable role="textbox" aria-labelledby="rich-label"><strong>Prophet</strong> <em>Muhammad</em> taught us patience.</div>
+    <div id="rich-expansion" contenteditable role="textbox" aria-label="Formatted automatic expansion"><strong>Our Prophet</strong><em>&nbsp;(PBUH</em></div>
+    <p id="multiline-label">Multiline contenteditable</p>
+    <div id="multiline" contenteditable role="textbox" aria-labelledby="multiline-label" aria-multiline="true"><div>Hz. Muhammed Mustafa ve Peygamber Efendimiz</div><div>حضرت محمد مصطفی و پیامبر گرامی اسلام</div></div>
+    <button id="add" type="button">Add dynamic editor</button>
+    <div id="dynamic"></div>
+  </section>
+  <section class="dark">
+    <h2>Dark and bidirectional editors</h2>
+    <label>Arabic plain-text editor
+      <span id="rtl" dir="rtl" lang="ar" contenteditable="plaintext-only" role="textbox">قال رَسُولُ اللَّهِ إنما الأعمال بالنيات</span>
+    </label>
+    <label>Mixed direction textarea <textarea id="mixed" dir="auto">🙏 قال رسول الله. The Messenger of Allah. پیامبر اکرم (ص).</textarea></label>
+  </section>
+  <section>
+    <h2>Excluded fields</h2>
+    <label>One-time code <input id="one-time-code" type="text" autocomplete="one-time-code" value="Prophet Muhammad"></label>
+    <label>Verification code <input id="verification" type="text" value="Prophet Muhammad"></label>
+    <label>Email <input id="email" type="email" value="Prophet Muhammad"></label>
+    <label>Telephone <input id="telephone" type="tel" value="Prophet Muhammad"></label>
+    <label>Disabled <textarea id="disabled" disabled>Prophet Muhammad</textarea></label>
+    <label>Read-only <textarea id="readonly" readonly>Prophet Muhammad</textarea></label>
+    <label>Password <input id="password" type="password" value="Prophet Muhammad"></label>
+    <label>Search (opt-in) <input id="search" type="search" value="Prophet Muhammad"></label>
+    <label>Simulated payment field <input id="payment" autocomplete="cc-number" value="Prophet Muhammad"></label>
+    <label>Explicit exclusion <input id="ignored" data-salli-ignore value="Prophet Muhammad"></label>
+  </section>
+</body>
+</html>

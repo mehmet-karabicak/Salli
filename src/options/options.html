@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salli settings</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="options.css">
+  <script defer src="../shared/settings.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <span class="seal" lang="ar" dir="rtl">ﷺ</span>
+      <div><h1>Salli settings</h1><span class="arabic" lang="ar" dir="rtl">صَلِّ</span></div>
+    </header>
+    <p class="status" id="status" role="status"></p>
+    <form id="preferences">
+      <fieldset disabled id="controls">
+        <section>
+          <h2>General</h2>
+          <label class="row">Enable Salli <input data-key="enabled" type="checkbox" role="switch"></label>
+          <label class="stack">Preferred expression
+            <select data-key="preferred" dir="rtl"></select>
+          </label>
+          <fieldset class="languages">
+            <legend>Languages</legend>
+            <label><input data-key="en" type="checkbox"> English</label>
+            <label><input data-key="ar" type="checkbox"> Arabic</label>
+            <label><input data-key="tr" type="checkbox"> Turkish</label>
+            <label><input data-key="fa" type="checkbox"> Persian</label>
+          </fieldset>
+          <label class="row">Theme
+            <select data-key="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+          </label>
+          <label class="row">Reminders in single-line editors <input data-key="singleLine" type="checkbox"></label>
+          <label class="row">Include search fields <input data-key="search" type="checkbox"></label>
+        </section>
+        <section>
+          <h2>Detection</h2>
+          <label class="row">Detection mode
+            <select data-key="extended"><option value="false">Conservative</option><option value="true">Extended</option></select>
+          </label>
+          <label class="row">Detect standalone names <input data-key="standalone" type="checkbox"></label>
+          <label class="row">Recognize common abbreviations <input data-key="abbreviations" type="checkbox"></label>
+          <label class="row">Automatically expand abbreviations
+            <input data-key="autoExpand" type="checkbox" aria-describedby="expand-help">
+          </label>
+          <small id="expand-help">Salli automatically replaces completed PBUH, uppercase SAV, SAVS, SAW, SAWS, and standalone ص after recognized references with صلى الله عليه وسلم.</small>
+          <label class="row">Remind me when only an abbreviation is present <input data-key="strict" type="checkbox"></label>
+          <small>Abbreviation recognition is a reminder preference.</small>
+          <label class="stack">Custom detection phrases <textarea data-key="phrases" dir="auto" rows="3" aria-describedby="phrase-help"></textarea></label>
+          <label class="stack">Custom expressions that suppress reminders <textarea data-key="exceptions" dir="auto" rows="3" aria-describedby="phrase-help"></textarea></label>
+          <small id="phrase-help">Enter up to 40 literal phrases per list, one per line. Each phrase can contain up to 120 characters.</small>
+        </section>
+        <section>
+          <h2>Appearance</h2>
+          <label class="row">Reminder color <input data-key="color" type="color"></label>
+          <label class="row">Reminder size <span><input data-key="size" type="number" min="12" max="24" required> px</span></label>
+          <label class="row">Reminder placement
+            <select data-key="marker"><option value="inline">Near reference</option><option value="badge">At editor edge</option></select>
+          </label>
+          <label class="row">Subtle hover animation <input data-key="animation" type="checkbox"></label>
+        </section>
+      </fieldset>
+    </form>
+    <section>
+      <h2>Website preferences</h2>
+      <form id="exclusion-form">
+        <label class="stack">Exclude a hostname
+          <input id="hostname" placeholder="example.com" required>
+        </label>
+        <button type="submit">Add exclusion</button>
+      </form>
+      <ul id="excluded" aria-label="Excluded websites"></ul>
+      <button id="clear" type="button">Clear all exclusions</button>
+      <h3>Website access</h3>
+      <p>Grant access from the toolbar on individual sites, or allow Salli on all HTTP and HTTPS websites. Access lets Salli show reminders within supported editors.</p>
+      <button id="allow-all" type="button">Allow all websites</button>
+      <ul id="granted" aria-label="Granted websites"></ul>
+      <small>Reload an already-open page if reminders do not appear after granting access.</small>
+    </section>
+    <section>
+      <h2>Privacy</h2>
+      <p>Salli checks your writing locally. Your writing is never saved to extension storage or sent to a server. Salli stores your preferences and uses no analytics or tracking.</p>
+    </section>
+    <section>
+      <h2>Reset</h2>
+      <p>Restore default preferences and clear exclusions. Chrome manages website permissions separately.</p>
+      <button id="reset" type="button">Restore defaults</button>
+    </section>
+  </main>
+</body>
+</html>

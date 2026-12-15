@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salli</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="../shared/settings.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <span class="seal" lang="ar" dir="rtl">ﷺ</span>
+      <div><h1>Salli <span class="arabic" lang="ar" dir="rtl">صَلِّ</span></h1>
+        <small>Salawat Writing Assistant</small></div>
+    </header>
+    <section aria-label="Writing reminders">
+      <label class="row">Enable Salli <input id="enabled" type="checkbox" role="switch" disabled></label>
+      <label class="row">Enable on this site <input id="site" type="checkbox" role="switch" disabled></label>
+      <p id="site-note" class="muted"></p>
+      <button id="grant" type="button" hidden>Allow on this site</button>
+      <label class="stack">Preferred expression
+        <select id="preferred" dir="rtl" disabled></select>
+      </label>
+    </section>
+    <button id="settings" class="primary" type="button">Settings</button>
+    <p id="status" role="status"></p>
+    <footer>Your writing stays on your device <span id="version"></span></footer>
+  </main>
+</body>
+</html>

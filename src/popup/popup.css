@@ -1,0 +1,5 @@
+body { width: 330px; }
+h1 .arabic { margin-inline-start: 4px; }
+#site-note, #grant { margin: 4px 0; overflow-wrap: anywhere; }
+section .stack { padding-top: 9px; border-top: 1px solid var(--line); margin-bottom: 0; }
+footer { display: flex; justify-content: space-between; gap: 5px; }

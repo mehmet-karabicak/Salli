@@ -1,0 +1,10 @@
+main { max-width: 720px; padding: 28px 18px 48px; }
+.brand { margin-bottom: 19px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.languages { display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 12px 0 9px; }
+.languages legend { margin-bottom: 3px; }
+textarea { resize: vertical; }
+ul { padding: 0; list-style: none; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 38px; overflow-wrap: anywhere; }
+.status { position: sticky; top: 8px; background: var(--card); border-radius: 6px; padding: 4px 8px; z-index: 1; }
+h3 { margin: 16px 0 6px; }
