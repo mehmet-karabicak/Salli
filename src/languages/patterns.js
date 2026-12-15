@@ -5,7 +5,7 @@
       phrases: ['Prophet Muhammad', 'Prophet Mohammed', 'Prophet Mohammad', 'Prophet Muhammed',
         'The Prophet Muhammad', 'The Prophet Mohammed', 'The Prophet Mohammad', 'The Prophet Muhammed',
         'The Messenger of Allah', 'Messenger of Allah', "Allah’s Messenger", 'The Prophet of Islam'],
-      titles: ['The Prophet', 'The Messenger', 'Our Prophet', 'Our Messenger'],
+      titles: ['The Prophet', 'The Messenger', 'Our Prophet', 'Our Messenger', 'Rasulullah', 'rasulallah', 'Rasul Allah', 'Rasulollah'],
       titleNames: ['Adam', 'Idris', 'Enoch', 'Nuh', 'Noah', 'Hud', 'Salih', 'Saleh',
         'Ibrahim', 'Abraham', 'Lut', 'Lot', 'Ismail', 'Ishmael', 'Ishaq', 'Isaac',
         'Yaqub', 'Jacob', 'Yusuf', 'Joseph', 'Ayyub', 'Job', 'Shuayb', 'Shu’ayb', 'Jethro',
@@ -42,6 +42,6 @@
       'Peace and blessings be upon him', 'May Allah send peace and blessings upon him',
       'Sallallahu alayhi wa sallam', 'Sallallahu alaihi wasallam', 'Salallahu alayhi wasalam',
       'Sallallahu aleyhi ve sellem', 'Aleyhissalatu vesselam', 'Aleyhissalâtü vesselâm'],
-    short: ['PBUH', 'SAW', 'SAWS', 'S.A.W.', 'SAV', 'SAVS', 'S.A.V.', '(ص)', 'ص']
+    short: ['PBUH', 'pbuh', 'saws', 's.a.w.', 's.a.v.', 's.a.v', 's.a.w', 'SAW', 'SAWS', 'S.A.W.', 'SAV', 'SAVS', 'S.A.V.', '(ص)', 'ص']
   };
 })();
