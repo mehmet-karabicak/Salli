@@ -57,4 +57,4 @@ To refine a rule or add a language, follow [Contributing](docs/CONTRIBUTING.md).
 
 [Compatibility matrix](docs/COMPATIBILITY.md) · [Release report](release/RELEASE-REPORT.md) · [Security reporting](SECURITY.md) · [Genuine extension screenshots](release/store/ASSETS.md)
 
-Salli is released under the [MIT License](LICENSE).
+Salli is fully free and open source.
