@@ -1,8 +1,6 @@
 # Salli — Salawat Writing Assistant
 
-**Version 0.2.0 · Unlisted beta candidate**
-
-![A red Salli reminder beside a reference in the synthetic Chrome fixture](release/store/assets/01-detection.png)
+**Version 0.2.0 · Pending Chrome Web Store review**
 
 Salli is a free Chrome extension that gently reminds you to send ṣalāh and salām when you mention the Prophet Muhammad ﷺ while writing online. It recognizes references in English, Arabic, Turkish, and Persian.
 
@@ -10,17 +8,15 @@ A red asterisk appears next to an eligible reference. Click it once to insert yo
 
 ## Load into Chrome
 
-Store installation after approval **[official Chrome Web Store link]**. Open that listing and choose **Add to Chrome**. The ZIP below is for unpacked development and release verification.
+Salli is pending Chrome Web Store review. To try it now, load it unpacked:
 
 1. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
-2. Click **Load unpacked** and select the **salli** directory containing `manifest.json`. If you downloaded the release ZIP, extract it first and select the extracted folder.
+2. Click **Load unpacked** and select the project folder containing `manifest.json`. If you downloaded a ZIP, extract it first.
 3. Open an HTTP or HTTPS website where you want reminders. Open the Salli toolbar popup from Chrome’s Extensions menu and select **Allow on this site**. Approve the Chrome permission prompt. Reload the site if needed.
 4. Open a supported text field and type `Prophet Muhammad`. After a brief pause, click the asterisk to insert your preferred expression. Typing `Prophet Muhammad ﷺ` should leave the field without a reminder.
 5. Use **Settings** to adjust detection, theme, insertion, and access. Use the browser’s Extensions menu to pin Salli for quicker access, if desired.
 
 After changing files, open `chrome://extensions`, click **Reload** on the Salli card, and reload the web pages you are testing. If Chrome has withheld access, grant it again from the toolbar.
-
-On update, a previously saved English or custom insertion preference resets to ﷺ. Salli still recognizes complete expressions and configured exceptions in your writing.
 
 For English possessives, Salli keeps the original apostrophe and places the expression after the full reference, as in “The Prophet’s ﷺ teachings.”
 
@@ -43,9 +39,9 @@ Open `http://127.0.0.1:8765/` in Chrome with Salli loaded. Grant that site acces
 
 ## Detection and privacy
 
-Default detection includes “the Prophet,” “the Messenger,” “our Prophet,” and “our Messenger,” plus النبي, الرسول, نبينا, and رسولنا. Arabic titles can include tashkīl and attached prefixes such as وَ, بِ, and لِ. Titles can also name other prophets, as in “the Prophet Moses” and النبي موسى. Standalone names remain opt-in, and indefinite phrases such as “a prophet” and نبي are excluded. Salli checks each occurrence for a nearby honorific. Accepting an abbreviation for reminder suppression is a software preference and does not establish a religious ruling.
+Default detection includes “the Prophet,” “the Messenger,” “our Prophet,” and “our Messenger,” plus النبي, الرسول, نبينا, and رسولنا. Arabic titles can include tashkīl and attached prefixes such as وَ, بِ, and لِ. Titles can also name other prophets, as in “the Prophet Moses” and النبي موسى. Standalone names remain opt-in, and indefinite phrases such as “a prophet” and نبي are excluded. Salli skips the reminder when it recognizes a nearby expression.
 
-Salli processes the focused editor locally. It has no accounts, analytics, ads, backend, external services, or network requests. Only preferences are persisted by Salli. Website permission grants are managed by Chrome. [Privacy policy](PRIVACY.md)
+Salli processes the focused editor locally and saves only your preferences. It has no accounts, analytics, ads, or backend. You choose which websites it can access. [Privacy policy](https://mehmet-karabicak.github.io/Salli/privacy.html)
 
 ## Compatibility
 
@@ -57,6 +53,8 @@ Canvas-based editors, editors inside frames or site Shadow DOM, and specialized 
 
 To refine a rule or add a language, follow [Contributing](docs/CONTRIBUTING.md). Report false positives with a short, invented example, the language and settings involved, and the expected result. For editor issues, include the Chrome version, editor type and reproduction steps. Planned work includes testing common composition tools, improving placement in atypical layouts, and adding adapter support where generic editing proves insufficient.
 
-[Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Store preparation](docs/RELEASE.md)
+[Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Store preparation](docs/RELEASE.md)
 
 [Compatibility matrix](docs/COMPATIBILITY.md) · [Release report](release/RELEASE-REPORT.md) · [Security reporting](SECURITY.md) · [Genuine extension screenshots](release/store/ASSETS.md)
+
+Salli is released under the [MIT License](LICENSE).
