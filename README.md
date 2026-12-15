@@ -2,7 +2,7 @@
 
 **Version 0.2.0 · Pending Chrome Web Store review**
 
-Salli is a free Chrome extension that gently reminds you to send ṣalāh and salām when you mention the Prophet Muhammad ﷺ while writing online. It recognizes references in English, Arabic, Turkish, and Persian.
+Salli is a free Chrome extension that reminds you to send ṣalāh and salām when you mention the Prophet Muhammad ﷺ while writing online. It recognizes references in English, Arabic, Turkish, and Persian.
 
 A red asterisk appears next to an eligible reference. Click it once to insert your saved preference, either ﷺ (the default) or صلى الله عليه وسلم. Press Alt+Shift+S from the editor to focus the first visible marker, then Enter or Space to insert. Right-click a marker and choose **Dismiss**, or press Delete while it is focused. Salli never submits a form or sends a message.
 
