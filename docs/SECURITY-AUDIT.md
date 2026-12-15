@@ -57,4 +57,3 @@ The content script observes only the current editor and its ancestor chain. Muta
 
 Conditionally ready for unlisted beta submission after the owner completes the native permission lifecycle, reviews the privacy and permission declarations, and hosts the final policy and contact details. Public rollout depends on beta feedback and the [public release criteria](../release/PUBLIC-RELEASE-GUIDE.md).
 
-[Chrome Web Store policies](https://developer.chrome.com/docs/webstore/program-policies/policies) · [Permission APIs](https://developer.chrome.com/docs/extensions/reference/api/permissions) · [Remote code guidance](https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code)
