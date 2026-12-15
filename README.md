@@ -53,7 +53,7 @@ Canvas-based editors, editors inside frames or site Shadow DOM, and specialized 
 
 To refine a rule or add a language, follow [Contributing](docs/CONTRIBUTING.md). Report false positives with a short, invented example, the language and settings involved, and the expected result. For editor issues, include the Chrome version, editor type and reproduction steps. Planned work includes testing common composition tools, improving placement in atypical layouts, and adding adapter support where generic editing proves insufficient.
 
-[Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Store preparation](docs/RELEASE.md)
+[Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 [Compatibility matrix](docs/COMPATIBILITY.md) · [Release report](release/RELEASE-REPORT.md) · [Security reporting](SECURITY.md) · [Genuine extension screenshots](release/store/ASSETS.md)
 
